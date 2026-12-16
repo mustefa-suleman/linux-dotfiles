@@ -1,0 +1,37 @@
+[env]
+TERM = "alacritty"
+
+[general]
+live_config_reload = true
+
+[window]
+dimensions      = { columns = 80, lines = 35 }
+dynamic_padding = true
+padding         = { x = 14, y = 14 }
+opacity         = 0.85
+startup_mode    = "Windowed"
+title           = "Alacritty"
+
+[colors.cursor]
+text   = "CellBackground"
+cursor = "#00ff00"
+
+[scrolling]
+history    = 10000
+multiplier = 3
+
+[cursor]
+style          = { shape = "Block", blinking = "Always" }
+vi_mode_style  = { shape = "Block", blinking = "Always" }
+blink_timeout  = 5
+blink_interval = 500
+thickness      = 0.30
+
+[font]
+normal       = { family = "JetBrains Mono Nerd Font", style = "Regular" }
+size         = 17
+offset       = { x = 0, y = 1 }
+glyph_offset = { x = 0, y = 1 }
+
+[terminal]
+shell = { program = "/bin/bash", args = ["--login"] }

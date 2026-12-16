@@ -1,0 +1,13 @@
+;; -*- coding: utf-8; lexical-binding: t -*-
+(define-abbrev-table 'global-abbrev-table
+  '(
+    ("adrdr" "ansible-doc -l | grep" nil :count 0)
+    ("kgp" "kubectl get pods" nil :count 0)
+    ("teh" "the" nil :count 0)
+   ))
+
+(define-abbrev-table 'sh-mode-abbrev-table
+  '(
+    ("fjctl" "sudo systemctl" nil :count 0)
+   ))
+

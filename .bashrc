@@ -1,6 +1,3 @@
-# shellcheck shell=bash
-
-# Stop here if the shell is not interactive
 [[ $- != *i* ]] && return
 
 #----------------------------------------
@@ -49,9 +46,10 @@ paste_from_clipboard() {
   READLINE_LINE="${READLINE_LINE:0:$READLINE_POINT}$clip${READLINE_LINE:$READLINE_POINT}"
   READLINE_POINT=$((READLINE_POINT + ${#clip}))
 }
+
+# Free C-v (paste above) and C-s (forward history search)
 bind -x '"\C-v": paste_from_clipboard'
 
-# Free C-v (paste above) and C-s (forward history search) from the terminal
 stty lnext undef
 stty -ixon
 
@@ -82,7 +80,7 @@ alias ci='cliphist-images'
 alias l80='printf "%.0s-" {1..80}; echo'
 alias fresh='fd -t f --changed-within 1h ~'
 
-# Clear (plus typo catches)
+# Clear (fat finger typos)
 alias c='clear'
 alias clar='clear'
 alias cler='clear'
@@ -134,7 +132,6 @@ alias vv='nvim ~/.config/nvim/init.lua'
 alias aa='nvim ~/.config/alacritty/alacritty.toml'
 alias tt='nvim ~/.config/tmux/tmux.conf'
 alias hh='nvim ~/.config/hypr/keybinds.lua'
-alias chh='nvim ~/.config/cheats/cheats.txt'
 alias kk='sudoedit /etc/keyd/default.conf'
 alias adv='sudoedit /etc/keyd/adv360.conf'
 
@@ -210,7 +207,6 @@ ea() {
     return 1
   }
   printf 'alias %s=%q\n' "$new" "$old" >>"$file"
-  # shellcheck disable=SC2139  # expanding now is the point
   alias "$new=$old"
   echo "'$old' is now aliased to '$new'"
 }

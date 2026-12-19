@@ -30,7 +30,6 @@ set page-completions on
 #------------------------------------------------------------------------------
 set editing-mode emacs
 $if mode=emacs
-  # Up/Down search history for lines starting with what is typed
   "\e[A": history-search-backward
   "\e[B": history-search-forward
 $endif
